@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores da marca e superfícies */
+  --color-brand-canvas: #dfd2ea;
+  --color-brand-banner: #e7d8e5;
+  --color-brand-surface: #ffffff;
+  --color-brand-cream: #fbf5ee;
+
+  --color-brand-primary: #47147a;
+  --color-brand-primary-hover: #360e5e;
+  --color-brand-magenta: #ee66bc;
+  --color-brand-accent: #a32170;
+  --color-brand-coral: #e47a75;
+  --color-brand-coral-hover: #d46560;
+  --color-brand-wine: #8d1234;
+  --color-brand-ink: #2b1d38;
+  --color-brand-muted: #5b4c63;
+
+  /* Famílias tipográficas */
+  --font-display: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Lora", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-brand-ink);
+    background-color: var(--color-brand-canvas);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

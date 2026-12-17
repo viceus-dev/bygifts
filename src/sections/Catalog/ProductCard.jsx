@@ -47,7 +47,13 @@ export default function ProductCard({
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/15 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         </div>
-        {hasDiscount && (
+        {product.purchaseUrl ? (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
+            <span className="rounded-full bg-brand-primary/10 px-2 py-0.5 text-[11px] font-semibold text-brand-primary">
+              Produto Kiwify · Sem desconto
+            </span>
+          </div>
+        ) : hasDiscount ? (
           <div className="mt-3 flex flex-wrap items-center gap-1.5 px-1">
             <motion.span
               animate={showDiscount ? { scale: [1, 1.06, 1] } : { scale: 1 }}
@@ -61,8 +67,10 @@ export default function ProductCard({
               5% OFF · {COUPON.code}
             </motion.span>
           </div>
-        )}
-        <span className={`${hasDiscount ? "mt-1.5" : "mt-3"} px-1 text-sm font-semibold leading-snug text-brand-ink`}>
+        ) : null}
+        <span
+          className={`${hasDiscount || product.purchaseUrl ? "mt-1.5" : "mt-3"} px-1 text-sm font-semibold leading-snug text-brand-ink`}
+        >
           {product.name}
         </span>
         <span className="px-1 text-xs text-brand-muted">{product.subtitle}</span>

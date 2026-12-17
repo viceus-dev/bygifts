@@ -30,16 +30,30 @@ export default function ProductDetails({
       footer={
         <div className="space-y-2">
           <div className="grid grid-cols-[1fr_auto] gap-3">
-            <motion.button
-              type="button"
-              onClick={onAddToCart}
-              whileHover={{ scale: 1.02, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3.5 text-sm font-semibold text-brand-surface transition-colors hover:bg-brand-primary-hover"
-            >
-              <span>Adicionar ao carrinho</span>
-              <Icon name="bag" className="h-4 w-4" />
-            </motion.button>
+            {product.purchaseUrl ? (
+              <motion.a
+                href={product.purchaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3.5 text-sm font-semibold text-brand-surface transition-colors hover:bg-brand-primary-hover"
+              >
+                <span>Comprar agora</span>
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </motion.a>
+            ) : (
+              <motion.button
+                type="button"
+                onClick={onAddToCart}
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3.5 text-sm font-semibold text-brand-surface transition-colors hover:bg-brand-primary-hover"
+              >
+                <span>Adicionar ao carrinho</span>
+                <Icon name="bag" className="h-4 w-4" />
+              </motion.button>
+            )}
             <motion.a
               href={whatsappDoubtUrl}
               target="_blank"
@@ -52,7 +66,9 @@ export default function ProductDetails({
             </motion.a>
           </div>
           <p className="text-center text-xs text-brand-muted">
-            Adicione ao carrinho para calcular o frete e finalizar pelo WhatsApp.
+            {product.purchaseUrl
+              ? "Você será direcionado ao checkout seguro da Kiwify para uma compra única."
+              : "Adicione ao carrinho para calcular o frete e finalizar pelo WhatsApp."}
           </p>
         </div>
       }
@@ -121,6 +137,10 @@ export default function ProductDetails({
             {showDiscount ? "Aplicado" : "Aplicar"}
           </span>
         </motion.button>
+      ) : product.purchaseUrl ? (
+        <p className="mt-4 rounded-2xl bg-brand-primary/5 px-4 py-2.5 text-xs font-medium text-brand-primary">
+          Produto Kiwify · Compra única · Sem desconto
+        </p>
       ) : (
         <p className="mt-4 rounded-2xl bg-brand-surface/70 px-4 py-2.5 text-xs text-brand-muted">
           Produto com valor promocional único (sem cupom adicional).

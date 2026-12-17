@@ -5,6 +5,11 @@ import fotoimasEmpresariaisImg from "../assets/images/fotoimas-empresariais.jpg"
 import foto10x15Img from "../assets/images/foto-10x15.jpg";
 import miniPolaroidImg from "../assets/images/mini-polaroid.jpg";
 import kit2PhotocardsImg from "../assets/images/kit-2-photocards.jpg";
+import brindesNatalinosImg from "../assets/images/products/brindes natalinos.png";
+import gabaritoCalendarioImg from "../assets/images/products/gabarito calendário.png";
+import gabarito6x1Img from "../assets/images/products/gabarito 6.1.png";
+import gabarito6x3Img from "../assets/images/products/gabarito 6.3.png";
+import gabaritoAnoNovoImg from "../assets/images/products/gabarito ano novo.png";
 
 /*
   CATÁLOGO REAL DA LOJA (By Gifts da Bia)
@@ -120,5 +125,80 @@ export const products = [
     imagePosition: "object-center",
     description:
       "Kit com 2 photocards personalizados com suas fotos ou artes favoritas para colecionar ou presentear.",
+  },
+  {
+    id: "gabarito-brindes-natalinos",
+    name: "Gabarito Brindes Natalinos",
+    subtitle: "Arquivo digital para criar brindes natalinos",
+    category: "brindes",
+    price: 500,
+    weightGrams: 0,
+    active: true,
+    hasDiscount: false,
+    image: brindesNatalinosImg,
+    imagePosition: "object-center",
+    purchaseUrl: "https://pay.kiwify.com.br/CACeqF5",
+    description:
+      "Gabarito digital de brindes natalinos. Produto Kiwify com compra única, sem desconto.",
+  },
+  {
+    id: "gabarito-calendario",
+    name: "Gabarito Calendário",
+    subtitle: "Arquivo digital para montar seu calendário",
+    category: "brindes",
+    price: 2290,
+    weightGrams: 0,
+    active: true,
+    hasDiscount: false,
+    image: gabaritoCalendarioImg,
+    imagePosition: "object-center",
+    purchaseUrl: "https://pay.kiwify.com.br/6TCE26z",
+    description:
+      "Gabarito digital para criar um calendário. Produto Kiwify com compra única, sem desconto.",
+  },
+  {
+    id: "gabarito-6x1",
+    name: "Gabarito 6x1",
+    subtitle: "Arquivo digital para personalização",
+    category: "brindes",
+    price: 990,
+    weightGrams: 0,
+    active: true,
+    hasDiscount: false,
+    image: gabarito6x1Img,
+    imagePosition: "object-center",
+    purchaseUrl: "https://pay.kiwify.com.br/NGISYvv",
+    description:
+      "Gabarito digital 6x1. Produto Kiwify com compra única, sem desconto.",
+  },
+  {
+    id: "gabarito-6x3",
+    name: "Gabarito 6x3",
+    subtitle: "Arquivo digital para personalização",
+    category: "brindes",
+    price: 990,
+    weightGrams: 0,
+    active: true,
+    hasDiscount: false,
+    image: gabarito6x3Img,
+    imagePosition: "object-center",
+    purchaseUrl: "https://pay.kiwify.com.br/HiR50gN",
+    description:
+      "Gabarito digital 6x3. Produto Kiwify com compra única, sem desconto.",
+  },
+  {
+    id: "gabarito-ano-novo",
+    name: "Gabarito Ano Novo",
+    subtitle: "Arquivo digital para criar brindes de Ano Novo",
+    category: "brindes",
+    price: 2000,
+    weightGrams: 0,
+    active: true,
+    hasDiscount: false,
+    image: gabaritoAnoNovoImg,
+    imagePosition: "object-center",
+    purchaseUrl: "https://pay.kiwify.com.br/SKAA265",
+    description:
+      "Gabarito digital de Ano Novo. Produto Kiwify com compra única, sem desconto.",
   },
 ];
